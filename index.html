@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,40 @@
   <meta name="description" content="Découvrez Pha Khao Food Truck en France. Une cuisine asiatique faite maison, inspirée du Laos. Consultez nos spécialités et demandez le lieu de retrait du jour.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="sitemap" type="application/xml" href="./sitemap.xml">
-  <meta name="theme-color" content="#fffaf0">
+  <meta name="theme-color" content="#070707">
+  <meta name="color-scheme" content="dark">
+  <script>
+    // Use the visitor’s saved choice before loading styles. The default is always dark.
+    (() => {
+      const root = document.documentElement;
+      const key = 'phakhao.theme';
+      function apply(value) {
+        const light = value === 'light';
+        root.dataset.theme = light ? 'light' : 'dark';
+        document.querySelector('meta[name="theme-color"]').content = light ? '#fffaf0' : '#070707';
+        document.querySelector('meta[name="color-scheme"]').content = root.dataset.theme;
+        const button = document.getElementById('theme-toggle');
+        if (button) {
+          const label = light ? 'Passer au thème sombre' : 'Passer au thème clair';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        }
+      }
+      try { apply(localStorage.getItem(key)); } catch { apply('dark'); }
+      document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('theme-toggle');
+        apply(root.dataset.theme);
+        toggle.addEventListener('click', () => {
+          apply(root.dataset.theme === 'light' ? 'dark' : 'light');
+          try { localStorage.setItem(key, root.dataset.theme); } catch { /* Available for this visit only. */ }
+        });
+        toggle.hidden = false;
+      });
+      window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) apply(event.newValue);
+      });
+    })();
+  </script>
   <meta name="author" content="Pha Khao Food Truck">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="format-detection" content="telephone=no">
@@ -20,20 +53,20 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://phakhao.github.io/">
-  <meta property="og:image" content="https://phakhao.github.io/assets/images/partage.jpg">
-  <meta property="og:image:secure_url" content="https://phakhao.github.io/assets/images/partage.jpg">
+  <meta property="og:image" content="https://phakhao.github.io/assets/images/partage-soir.jpg">
+  <meta property="og:image:secure_url" content="https://phakhao.github.io/assets/images/partage-soir.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Le camion blanc de Pha Khao et sa vitrine sous les arbres, visuel d’illustration.">
+  <meta property="og:image:alt" content="Le camion Pha Khao éclairé sous les guirlandes à la tombée de la nuit. Illustration.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pha Khao Food Truck – Le Laos à emporter">
   <meta name="twitter:description" content="Spécialités asiatiques faites maison, inspirées du Laos. Découvrez la carte et contactez le camion en France.">
-  <meta name="twitter:image" content="https://phakhao.github.io/assets/images/partage.jpg">
+  <meta name="twitter:image" content="https://phakhao.github.io/assets/images/partage-soir.jpg">
   <meta name="twitter:image:alt" content="Illustration du food truck Pha Khao en France.">
-  <link rel="preload" href="./assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="preload" href="./assets/images/carte-pha-khao.jpg" as="image">
+  <link rel="preload" href="./assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css?v=themes-3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,19 +75,100 @@
     "alternateName": "Pha Kao Foodtruck",
     "description": "Food truck en France proposant une cuisine asiatique faite maison aux inspirations du Laos.",
     "url": "https://phakhao.github.io/",
-    "image": "https://phakhao.github.io/assets/images/partage.jpg",
+    "image": "https://phakhao.github.io/assets/images/partage-soir.jpg",
     "logo": "https://phakhao.github.io/assets/images/logo.webp",
     "telephone": "+33750045245",
-    "areaServed": {"@type":"Country","name":"France"},
-    "servesCuisine": ["Asiatique", "Laotienne"]
+    "areaServed": {
+      "@type": "Country",
+      "name": "France"
+    },
+    "servesCuisine": [
+      "Asiatique",
+      "Laotienne"
+    ],
+    "sameAs": [
+      "https://www.facebook.com/share/1ACZTfc9BC/"
+    ],
+    "hasMenu": {
+      "@type": "Menu",
+      "name": "La carte de Pha Khao",
+      "url": "https://phakhao.github.io/#carte",
+      "image": "https://phakhao.github.io/assets/images/carte-pha-khao.jpg",
+      "hasMenuItem": [
+        {
+          "@type": "MenuItem",
+          "name": "Beignets de crevettes",
+          "description": "Crevettes enrobées d’une pâte dorée et croustillante."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Samoussas",
+          "description": "Porc, volaille ou bœuf."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Pad thaï",
+          "description": "Nouilles sautées à la thaïlandaise."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Riz cantonais",
+          "description": "Riz sauté et petits légumes."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Brochettes",
+          "description": "Au porc ou au poulet."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Corn dog",
+          "description": "Saucisse enrobée de pâte et frite sur un bâtonnet."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Pâté chaud au porc",
+          "description": "Petit chausson doré, garni de porc."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Riz gluant à la mangue",
+          "description": "Riz gluant, mangue et lait de coco."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Saucisse de porc",
+          "description": "Saucisse grillée, servie avec des crudités."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Rouleaux de printemps",
+          "description": "Garniture fraîche dans une fine feuille de riz."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Gâteau au pandan",
+          "description": "Une part de gâteau moelleux au pandan."
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Nems",
+          "description": "Porc, poulet ou légumes."
+        }
+      ]
+    }
   }
   </script>
-  <script src="./assets/site.js" defer></script>
+  <script src="./assets/site.js?v=themes-3" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
   <defs>
+    <!-- Daytime inks for the original two-colour poster lettering. -->
+    <filter id="day-ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix type="matrix" values="1 0 -.46 0 0  0 1 -.90 0 0  0 0 .08 0 0  1.22 0 0 0 -.08"/>
+    </filter>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.6 3h3.1l1.5 5.2-2.1 1.9c1.2 2.7 3.2 4.7 5.8 5.8l1.9-2.1 5.2 1.5v3.1c0 1.4-1.1 2.6-2.5 2.5C10.2 20.2 3.8 13.8 3.1 5.5 3 4.1 4.2 3 5.6 3Z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></symbol>
     <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 2v5a3.5 3.5 0 1 0 7 0V2M6.5 2v20M20 2c-3 1-5.5 6.8-5.5 12H20M20 2v20"/></symbol>
@@ -95,6 +209,10 @@
       <a href="#contact">Où nous trouver</a>
     </nav>
     <div class="nav-actions">
+      <button type="button" id="theme-toggle" class="square" aria-label="Passer au thème clair" title="Passer au thème clair" hidden>
+        <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5v2.4M12 20.1v2.4M1.5 12h2.4M20.1 12h2.4M4.58 4.58l1.7 1.7M17.72 17.72l1.7 1.7M4.58 19.42l1.7-1.7M17.72 6.28l1.7-1.7"/></svg>
+        <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3.1 9.15 9.15 0 1 0 20.8 14.2Z"/><path d="M17 2.8v5.4M14.3 5.5h5.4"/></svg>
+      </button>
       <a class="btn primary call-top" href="tel:+33750045245" aria-label="Appeler Pha Khao au 07 50 04 52 45">
         <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
         <span class="full-number">07 50 04 52 45</span><span class="short-number">Appeler</span>
@@ -112,11 +230,7 @@
 <main id="contenu">
   <section class="hero" id="accueil" aria-labelledby="headline" aria-roledescription="carrousel">
     <div class="scenes">
-      <picture class="scene current">
-        <source media="(max-width: 760px)" srcset="./assets/images/pha-khao-mobile.webp">
-        <source media="(max-width: 1120px)" srcset="./assets/images/pha-khao-md.webp">
-        <img fetchpriority="high" src="./assets/images/pha-khao.webp" alt="Le camion blanc de Pha Khao, sa vitrine et son auvent ouvert dans un village français. Illustration." width="1920" height="819">
-      </picture>
+      <div class="scene current truck-view" role="img" aria-label="Le food truck Pha Khao sur une place de village en France. Illustration."></div>
       <picture class="scene" aria-hidden="true">
         <source media="(max-width: 760px)" srcset="./assets/images/plateau-mobile.webp">
         <img src="./assets/images/plateau.webp" fetchpriority="low" decoding="async" alt="Assortiment de nems, de brochettes et de nouilles sur un plateau laotien. Illustration." width="1922" height="818">
@@ -127,9 +241,8 @@
     </div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <div class="eyebrow hero-tag"><svg class="lotus" aria-hidden="true"><use href="#i-lotus"/></svg>Cuisine asiatique maison</div>
-        <h1 id="headline">Le Laos<br><em>à emporter</em></h1>
-        <p>Des nems croustillants aux brochettes grillées, Pha Khao vous fait goûter le Laos en France.</p>
+        <h1 id="headline"><span class="sr-only">Pha Khao — Food truck asiatique</span><span class="paint-logo" aria-hidden="true"><img src="./assets/images/carte-pha-khao.jpg" width="1119" height="1600" fetchpriority="high" alt=""></span></h1>
+        <p>Des nems croustillants au riz gluant à la mangue, goûtez à notre cuisine laotienne maison, à emporter.</p>
         <div class="hero-buttons">
           <a class="btn primary" href="#carte"><svg class="icon" aria-hidden="true"><use href="#i-food"/></svg>Voir la carte</a>
           <a class="btn outline" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Nous trouver</a>
@@ -150,8 +263,8 @@
   <div class="weave" aria-hidden="true"></div>
   <section class="menu section" id="carte" aria-labelledby="specialites">
     <div class="wrap">
-      <h2 id="specialites" class="title-ornate"><svg aria-hidden="true"><use href="#i-flourish"/></svg>Nos spécialités<svg aria-hidden="true"><use href="#i-flourish"/></svg></h2>
-      <p class="intro">Quelques exemples pour vous mettre en appétit.<br class="wide-only"> Demandez-nous la carte et les prix du jour.</p>
+      <h2 id="specialites" class="title-ornate">La carte</h2>
+      <p class="intro">Choisissez vos plats et demandez les prix du jour par SMS.</p>
       <div class="filters js" role="group" aria-label="Filtrer les spécialités">
         <button type="button" data-filter="tout" aria-pressed="true">Tout</button>
         <button type="button" data-filter="entrees" aria-pressed="false">Entrées</button>
@@ -160,57 +273,132 @@
       </div>
       <p class="sr-only" id="filter-status" role="status"></p>
       <div class="dishes">
-        <article class="dish" data-kind="entrees" data-item="nems">
-          <img width="585" height="437" loading="lazy" decoding="async" src="./assets/images/nems.webp" alt="Illustration — Nems croustillants">
+        <article class="dish" data-kind="entrees" data-item="beignets">
+          <div class="plate" style="clip-path:polygon(0 20.8306%,100% 20.8306%,100% 79.2343%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:334.0299%;left:-9.8507%;top:-118.4729%" loading="lazy">
+          </div>
           <div class="dish-info">
-            <h3>Nems croustillants</h3>
-            <p>À rouler dans une feuille de salade avec quelques brins de menthe.</p>
+            <h3>Beignets de crevettes</h3>
+            <p>Crevettes enrobées d’une pâte dorée et croustillante.</p>
+            <div class="stepper js"></div>
+          </div>
+        </article>
+        <article class="dish" data-kind="entrees" data-item="samoussas" data-options="Porc|Volaille|Bœuf">
+          <div class="plate" style="clip-path:polygon(0 17.4775%,100% 17.4775%,100% 77.4192%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:316.9972%;left:-109.3484%;top:-111.0276%" loading="lazy">
+          </div>
+          <div class="dish-info">
+            <h3>Samoussas</h3>
+            <p>Porc, volaille ou bœuf.</p>
             <div class="stepper js"></div>
           </div>
         </article>
         <article class="dish" data-kind="plats" data-item="pad-thai">
-          <img width="585" height="437" loading="lazy" decoding="async" src="./assets/images/pad-thai.webp" alt="Illustration — Pad thaï aux crevettes">
-          <div class="dish-info">
-            <h3>Pad thaï aux crevettes</h3>
-            <p>Nouilles de riz sautées, crevettes et une touche de citron vert.</p>
-            <div class="stepper js"></div>
+          <div class="plate" style="clip-path:polygon(0 19.0495%,100% 19.0495%,100% 81.7209%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:336.0360%;left:-223.4234%;top:-116.3033%" loading="lazy">
           </div>
-        </article>
-        <article class="dish" data-kind="plats" data-item="brochettes">
-          <img width="585" height="437" loading="lazy" decoding="async" src="./assets/images/brochettes.webp" alt="Illustration — Brochettes de poulet">
           <div class="dish-info">
-            <h3>Brochettes de poulet</h3>
-            <p>Des morceaux de poulet marinés puis dorés sur le gril.</p>
+            <h3>Pad thaï</h3>
+            <p>Nouilles sautées à la thaïlandaise.</p>
             <div class="stepper js"></div>
           </div>
         </article>
         <article class="dish" data-kind="plats" data-item="riz">
-          <img width="585" height="437" loading="lazy" decoding="async" src="./assets/images/riz.webp" alt="Illustration — Riz sauté">
+          <div class="plate" style="clip-path:polygon(0 12.5289%,100% 12.5289%,100% 78.1322%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:331.0651%;left:-12.4260%;top:-246.4540%" loading="lazy">
+          </div>
           <div class="dish-info">
-            <h3>Riz sauté</h3>
-            <p>Du riz passé au wok avec des petits légumes et de l’œuf.</p>
+            <h3>Riz cantonais</h3>
+            <p>Riz sauté et petits légumes.</p>
             <div class="stepper js"></div>
           </div>
         </article>
-        <article class="dish" data-kind="entrees" data-item="samoussas">
-          <img width="585" height="437" loading="lazy" decoding="async" src="./assets/images/samoussas.webp" alt="Illustration — Samoussas dorés">
+        <article class="dish" data-kind="plats" data-item="brochettes" data-options="Porc|Poulet">
+          <div class="plate" style="clip-path:polygon(0 12.3791%,100% 12.3791%,100% 77.5757%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:320.6304%;left:-111.1748%;top:-234.7037%" loading="lazy">
+          </div>
           <div class="dish-info">
-            <h3>Samoussas dorés</h3>
-            <p>Un triangle de pâte croustillante au cœur généreusement garni.</p>
+            <h3>Brochettes</h3>
+            <p>Au porc ou au poulet.</p>
+            <div class="stepper js"></div>
+          </div>
+        </article>
+        <article class="dish" data-kind="entrees" data-item="corn-dog">
+          <div class="plate" style="clip-path:polygon(0 0,88% 0,88% 13%,100% 13%,100% 77.8641%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:322.4784%;left:-218.4438%;top:-249.5803%" loading="lazy">
+          </div>
+          <div class="dish-info">
+            <h3>Corn dog</h3>
+            <p>Saucisse enrobée de pâte et frite sur un bâtonnet.</p>
+            <div class="stepper js"></div>
+          </div>
+        </article>
+        <article class="dish" data-kind="entrees" data-item="pate-chaud">
+          <div class="plate" style="clip-path:polygon(0 33%,10% 12%,10% 0,100% 0,100% 75.5645%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:325.2907%;left:-8.7209%;top:-381.1257%" loading="lazy">
+          </div>
+          <div class="dish-info">
+            <h3>Pâté chaud au porc</h3>
+            <p>Petit chausson doré, garni de porc.</p>
+            <div class="stepper js"></div>
+          </div>
+        </article>
+        <article class="dish" data-kind="desserts" data-item="mangue">
+          <div class="plate" style="clip-path:polygon(0 14.4554%,100% 14.4554%,100% 75.9146%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:320.6304%;left:-108.8825%;top:-356.7917%" loading="lazy">
+          </div>
+          <div class="dish-info">
+            <h3>Riz gluant à la mangue</h3>
+            <p>Riz gluant, mangue et lait de coco.</p>
+            <div class="stepper js"></div>
+          </div>
+        </article>
+        <article class="dish" data-kind="plats" data-item="saucisse">
+          <div class="plate" style="clip-path:polygon(0 13.9366%,100% 13.9366%,100% 76.4543%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:313.4454%;left:-210.3641%;top:-348.1793%" loading="lazy">
+          </div>
+          <div class="dish-info">
+            <h3>Saucisse de porc</h3>
+            <p>Saucisse grillée, servie avec des crudités.</p>
+            <div class="stepper js"></div>
+          </div>
+        </article>
+        <article class="dish" data-kind="entrees" data-item="rouleaux">
+          <div class="plate" style="clip-path:polygon(5% 36%,10% 16%,38% 16%,38% 12.5%,100% 12.5%,100% 74.0100%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:340.1216%;left:-6.0790%;top:-518.4750%" loading="lazy">
+          </div>
+          <div class="dish-info">
+            <h3>Rouleaux de printemps</h3>
+            <p>Garniture fraîche dans une fine feuille de riz.</p>
             <div class="stepper js"></div>
           </div>
         </article>
         <article class="dish" data-kind="desserts" data-item="pandan">
-          <img width="585" height="437" loading="lazy" decoding="async" src="./assets/images/pandan.webp" alt="Illustration — Gâteau au pandan">
+          <div class="plate" style="clip-path:polygon(0 12.3791%,100% 12.3791%,100% 72.5925%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:320.6304%;left:-105.1576%;top:-484.2781%" loading="lazy">
+          </div>
           <div class="dish-info">
             <h3>Gâteau au pandan</h3>
-            <p>Un dessert fondant aux fines couches de coco et de pandan.</p>
+            <p>Une part de gâteau moelleux au pandan.</p>
+            <div class="stepper js"></div>
+          </div>
+        </article>
+        <article class="dish" data-kind="entrees" data-item="nems" data-options="Porc|Poulet|Légumes">
+          <div class="plate" style="clip-path:polygon(0 7%,90% 7%,90% 25%,100% 25%,100% 74.2931%,0 100%)" aria-hidden="true">
+            <img width="1119" height="1600" src="./assets/images/carte-pha-khao.jpg" alt="" style="width:287.6607%;left:-184.3188%;top:-423.8255%" loading="lazy">
+          </div>
+          <div class="dish-info">
+            <h3>Nems</h3>
+            <p>Porc, poulet ou légumes.</p>
             <div class="stepper js"></div>
           </div>
         </article>
       </div>
-      <p class="menu-help js">Utilisez le bouton <strong>+</strong> pour préparer votre demande par SMS.</p>
-      <a class="text-link ask-menu" href="tel:+33750045245"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Appeler pour la carte du jour</a>
+      <p class="menu-help js">Les prix et la disponibilité des plats sont à confirmer auprès de l’équipe.</p>
+      <div class="menu-links">
+        <a id="poster-link" class="btn border" href="./assets/images/carte-pha-khao.jpg" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg>Voir le menu original</a>
+        <a class="text-link ask-menu" href="tel:+33750045245"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Appeler le camion</a>
+      </div>
     </div>
   </section>
 
@@ -241,7 +429,7 @@
           <a class="btn primary" href="tel:+33750045245"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>07 50 04 52 45</a>
           <a class="btn border" id="location-sms" href="sms:+33750045245?body=Bonjour%20Pha%20Khao%2C%20o%C3%B9%20et%20%C3%A0%20quelle%20heure%20puis-je%20vous%20retrouver%20aujourd%E2%80%99hui%20%3F%20Merci%20%21"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>Écrire un SMS</a>
         </div>
-        <a class="text-link facebook" href="https://www.facebook.com/share/1ACZTfc9BC/" target="_blank" rel="noopener noreferrer" aria-label="Rechercher Pha Kao Foodtruck sur Facebook, nouvel onglet"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg>Rechercher Pha Kao Foodtruck sur Facebook</a>
+        <a class="text-link facebook" href="https://www.facebook.com/share/1ACZTfc9BC/" target="_blank" rel="noopener noreferrer" aria-label="Suivre Pha Khao sur Facebook, nouvel onglet"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg>Suivre Pha Khao sur Facebook</a>
       </div>
       <img class="banner" width="1400" height="788" loading="lazy" src="./assets/images/banniere.webp" alt="Pha Khao — cuisine asiatique aux inspirations du Laos. Illustration du plateau traditionnel.">
     </div>
@@ -266,6 +454,22 @@
   </div>
 </footer>
 
+<dialog id="options" aria-labelledby="option-title">
+  <div class="panel">
+    <button class="square close" type="button" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="option-title">Choix</h2>
+    <p>Choisissez les quantités pour chaque variante.</p>
+    <div class="picked option-list"></div>
+    <button type="button" class="btn primary done-options">Terminer</button>
+  </div>
+</dialog>
+<dialog id="poster" aria-label="Affiche de Pha Khao">
+  <div class="poster-toolbar">
+    <a href="./assets/images/carte-pha-khao.jpg" target="_blank" rel="noopener">Agrandir le menu</a>
+    <button class="square close" type="button" aria-label="Fermer l’affiche"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <img src="./assets/images/carte-pha-khao.jpg" width="1119" height="1600" loading="lazy" alt="Les douze spécialités du food truck sur l’affiche originale de Pha Khao.">
+</dialog>
 <dialog id="basket" aria-labelledby="basket-name">
   <div class="panel">
     <button class="square close" type="button" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
@@ -275,7 +479,7 @@
     <button type="button" class="back-selection text-link">Retour à la carte</button>
     <div class="request">
       <h3>Demander les disponibilités</h3>
-      <p>Vérifiez le message avant de l’envoyer dans votre application SMS. Le camion vous confirmera les prix et le lieu de retrait.</p>
+      <p>Vérifiez le message avant de l’envoyer dans votre application SMS. L’équipe vous confirmera les prix et le lieu de retrait.</p>
       <textarea id="request-text" rows="6" aria-label="Texte à envoyer par SMS" readonly></textarea>
       <div class="actions">
         <a id="request-sms" class="btn primary" href="sms:+33750045245"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>Ouvrir les SMS</a>
@@ -301,10 +505,10 @@
     <h2 id="information-title">Informations du site</h2>
     <p><strong>Pha Khao Food Truck</strong> · France<br><a href="tel:+33750045245">07 50 04 52 45</a></p>
     <h3>Carte et visuels</h3>
-    <p>La carte est illustrative. Confirmez les plats, leurs ingrédients, les allergènes et les prix auprès de l’équipe. La vue du camion au village et les photos de plats sont des illustrations créées par IA. Les deux photos de la galerie, le logo et la bannière ont été fournis par Pha Khao.</p>
+    <p>Les plats et les visuels de la carte proviennent de l’affiche de Pha Khao. Demandez à l’équipe de confirmer les tarifs, la disponibilité, les ingrédients et les allergènes. Les vues du camion de jour et de nuit et le plateau de spécialités en haut de page sont des illustrations créées par IA. Les deux photos de la galerie, le logo et la bannière sont ceux de Pha Khao.</p>
     <div id="legal-info" hidden></div>
     <h3>Vos données</h3>
-    <p>Votre sélection reste dans cet onglet. Aucun SMS n’est envoyé par ce site. Le message s’ouvre dans votre application et vous choisissez de l’envoyer. Ce site n’installe pas de cookies publicitaires.</p>
+    <p>Votre sélection reste dans cet onglet. Votre choix de thème est mémorisé dans ce navigateur si le stockage local est disponible. Aucun SMS n’est envoyé par ce site. Le message s’ouvre dans votre application et vous choisissez de l’envoyer. Ce site n’installe pas de cookies publicitaires.</p>
     <h3>Création et hébergement</h3>
     <p>Création web par <a href="https://github.com/phoupaserthSouthavong" target="_blank" rel="noopener noreferrer">Zolay</a>. <span id="host-info">Version de présentation.</span></p>
   </div>

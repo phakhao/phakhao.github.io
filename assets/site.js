@@ -146,36 +146,48 @@
   });
 
   // A selection is an enquiry, never a server-side order. Nothing is transmitted here.
+  // Select multiple fillings independently. The basket holds a line per choice.
   const basket = $('#basket');
-  const items = dishes.map(card => ({
-    card, name:$('h3', card).textContent, quantity:0, stepper:$('.stepper', card)
-  }));
-  const inBasket = $('.picked');
+  const variants = $('#options');
+  const inBasket = $('.picked', basket);
   const copyStatus = $('#copy-result');
   const counts = $('.count');
-  function drawControls(container, item) {
+  const groups = dishes.map(card => {
+    const name = $('h3',card).textContent.trim();
+    const labels = (card.dataset.options || '').split('|');
+    const items = labels.map(label => ({
+      name: label ? name + ' (' + label.toLocaleLowerCase('fr') + ')' : name,
+      label, quantity:0
+    }));
+    return {card, name, items, stepper:$('.stepper',card)};
+  });
+  let editing;
+  function plusIcon(which='plus') {
+    return '<svg aria-hidden="true" class="icon"><use href="#i-' + which + '"/></svg>';
+  }
+  function drawControls(container, item, mode) {
     const button = (change, label) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = change > 0 ? 'add' : 'remove';
       b.setAttribute('aria-label', label + ' — ' + item.name);
-      b.innerHTML = '<svg aria-hidden="true" class="icon"><use href="#i-' + (change > 0 ? 'plus' : 'minus') + '"/></svg>';
-      if (change > 0 && item.quantity >= 99) b.disabled = true;
+      b.innerHTML = plusIcon(change > 0 ? 'plus' : 'minus');
+      b.disabled = change > 0 ? item.quantity >= 99 : !item.quantity;
       b.addEventListener('click', () => {
-        const modalOpen = basket.open;
         const hadFocus = document.activeElement === b;
         item.quantity = Math.min(99, Math.max(0, item.quantity + change));
         renderSelection();
         if (hadFocus) {
-          const target = modalOpen ? item.dialogStepper : item.stepper;
-          const next = target && (target.querySelector('.' + b.className + ':enabled') || target.querySelector('button:enabled'));
+          const holder = item[mode];
+          const next = holder && (holder.querySelector('.' + b.className + ':enabled') || holder.querySelector('button:enabled'));
           (next || $('.back-selection')).focus({preventScroll:true});
         }
       });
       return b;
     };
+    item[mode]=container;
     container.replaceChildren();
-    if (item.quantity) {
+    if (item.quantity || mode==='variantControls') {
       const output = document.createElement('output');
       output.textContent = item.quantity;
       output.setAttribute('aria-label','Quantité — ' + item.name);
@@ -183,38 +195,85 @@
     }
     container.append(button(1, 'Ajouter une portion'));
   }
+  function makeRow(holder, item, mode) {
+    const row = document.createElement('div');
+    const label = document.createElement('span');
+    label.textContent = mode === 'variantControls' ? item.label : item.name;
+    const step = document.createElement('div');
+    step.className = 'stepper';
+    drawControls(step,item,mode);
+    row.append(label,step);
+    holder.append(row);
+  }
+  function fillChoices() {
+    const list = $('.option-list');
+    list.replaceChildren();
+    if (!editing) return;
+    $('#option-title').textContent = editing.name;
+    editing.items.forEach(item => makeRow(list,item,'variantControls'));
+  }
+  function editOptions(group) {
+    editing = group;
+    fillChoices();
+    variants.showModal();
+  }
+  $('.done-options').addEventListener('click',()=>variants.close());
+  variants.addEventListener('close',()=>{
+    const trigger=editing?.trigger;
+    editing = null;
+    fillChoices();
+    trigger?.focus({preventScroll:true});
+  });
+  $('#poster-link').addEventListener('click', e=>{
+    if(e.ctrlKey || e.shiftKey || e.metaKey || !$('#poster').showModal) return;
+    e.preventDefault();
+    $('#poster').showModal();
+    $('#poster').scrollTop=0;
+  });
   function renderSelection() {
     let total = 0;
-    inBasket.replaceChildren();
     const lines = [];
-    for (const item of items) {
-      total += item.quantity;
-      item.dialogStepper = null;
-      $('.dish-info',item.card).classList.toggle('chosen', item.quantity > 0);
-      drawControls(item.stepper,item);
-      if (!item.quantity) continue;
-      const row = document.createElement('div');
-      const label = document.createElement('span');
-      label.textContent = item.name;
-      const step = document.createElement('div');
-      step.className = 'stepper';
-      item.dialogStepper = step;
-      drawControls(step,item);
-      row.append(label,step);
-      inBasket.append(row);
-      lines.push(item.quantity + ' × ' + item.name);
+    inBasket.replaceChildren();
+    for (const group of groups) {
+      const qty=group.items.reduce((n,it)=>n+it.quantity,0);
+      total += qty;
+      $('.dish-info',group.card).classList.toggle('chosen',qty>0);
+      if (group.items.length===1) {
+        drawControls(group.stepper,group.items[0],'cardControls');
+      } else {
+        if (!group.trigger) {
+          const b=document.createElement('button');
+          b.type='button';
+          b.className='choose';
+          b.setAttribute('aria-haspopup','dialog');
+          b.addEventListener('click',()=>editOptions(group));
+          group.stepper.append(b);
+          group.trigger=b;
+        }
+        group.trigger.setAttribute('aria-label','Choisir — '+group.name+(qty ? ' ('+qty+')' : ''));
+        if (qty) group.trigger.textContent=String(qty);
+        else group.trigger.innerHTML=plusIcon();
+      }
+      for (const item of group.items) {
+        item.dialogStepper = null;
+        if (!item.quantity) continue;
+        makeRow(inBasket,item,'dialogStepper');
+        lines.push(item.quantity + ' × ' + item.name);
+      }
     }
+    if(editing)fillChoices();
     counts.textContent = total;
     $('.tray').hidden = !total;
     document.body.classList.toggle('has-picks',total > 0);
     $('.empty',basket).hidden = total > 0;
     $('.request',basket).hidden = !total;
-    const message = ['Bonjour Pha Khao, je voudrais savoir si ces plats sont disponibles aujourd’hui.', ...lines,
-      'Pouvez-vous me confirmer le total, le lieu et l’heure de retrait ? Merci !'].join('\n');
+    const message = ['Bonjour Pha Khao, ces plats sont-ils disponibles aujourd’hui ?', ...lines,
+      'Quel serait le prix total ? Où et quand puis-je passer ? Merci !'].join('\n');
     $('#request-text').value = message;
     $('#request-sms').href = sms(message);
     copyStatus.textContent = '';
   }
+
   $('#show-basket').addEventListener('click', () => basket.showModal());
   $('.back-selection').addEventListener('click', () => {
     basket.close();

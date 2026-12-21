@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="26" viewBox="0 0 84 26" fill="none">
+<path fill="#181609" d="M0 0h84v26H0z"/>
+<path d="M0 1.5h84M0 24.5h84" stroke="#655720"/>
+<path d="M0 4h84M0 22h84" stroke="#ba931f" stroke-width=".65" stroke-dasharray="1.1 2.4"/>
+<defs>
+  <g id="diamond" fill="#cc9d2b">
+    <path d="M-1-8h2v2h2v2h2v2h2v4H5v2H3v2H1v2h-2V6h-2V4h-2V2h-2v-4h2v-2h2v-2h2Zm0 3v2h-2v2h-2v2h2v2h2v2h2V3h2V1h2v-2H3v-2H1v-2z" fill-rule="evenodd"/>
+    <path d="M-1-2h2v1h1v2H1v1h-2V1h-1v-2h1zM-6-8h2v2h-2zM4-8h2v2H4zM4 6h2v2H4zM-6 6h2v2h-2z"/>
+  </g>
+  <g id="leaf" fill="#9e7e2f">
+    <path d="M-1-6h2v3H-1zm0 9h2v3H-1zm-1-4h4v2h-4zm-4-2h3v2h-3zm9 0h3v2H3zm-9 4h3v2h-3zm9 0h3v2H3z"/>
+  </g>
+</defs>
+<use href="#diamond" x="10" y="13"/><use href="#leaf" x="24" y="13"/>
+<use href="#diamond" x="38" y="13"/><use href="#leaf" x="52" y="13"/>
+<use href="#diamond" x="66" y="13"/><use href="#leaf" x="80" y="13"/><use href="#leaf" x="-4" y="13"/>
+</svg>
