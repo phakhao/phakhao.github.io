@@ -1,0 +1,46 @@
+.fest,.pine,.water{display:none}
+@media screen {
+  [data-festival]{--holiday:#ac2337;--deep:#0c392c;--shine:#ffdc92}
+  [data-festival=songkran]{--holiday:#006b84;--deep:#073950;--shine:#9aefff}
+  [data-festival] .topbar,[data-festival] footer,[data-festival] .truck{background:var(--deep);color:white}
+  [data-festival] .topbar .brand,[data-festival] .truck h2,[data-festival] .truck p{color:#fffaf0}
+  [data-festival] .topbar nav a:is(:hover,[aria-current]),[data-festival] .topbar .wordmark small,[data-festival] .truck h2 em,[data-festival] .truck .eyebrow,[data-festival] footer .dev a{color:var(--shine)}
+  [data-festival] .topbar nav a:after{background:var(--shine)}
+  html[data-festival] .topbar .btn.primary,html[data-festival] .hero-buttons .btn.primary,html[data-festival] .contact .btn.primary{background:var(--holiday);color:white;border:1px solid #ffffff55}
+  html[data-festival] .weave{background-color:var(--holiday)}
+  [data-festival] .fest{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .greeting{font:italic 700 clamp(1.1rem,1.8vw,2rem)/1.25 var(--serif);color:var(--shine);margin-bottom:.7rem;text-shadow:0 2px 8px #000}
+  [data-theme=light] .greeting{color:var(--holiday);text-shadow:0 1px 6px white}
+  .motion{position:absolute;right:3%;top:5%;width:42px;height:42px;background:#06261edb;border:1px solid #fff9;border-radius:50%;color:white;font-weight:bold;z-index:3}
+  [data-festival=christmas] .pine{display:block;position:absolute;bottom:4%;left:42%;width:clamp(112px,11vw,212px);aspect-ratio:1/1.56;filter:drop-shadow(0 6px 8px #0005)}
+  .pine b{position:absolute;top:-6%;width:100%;text-align:center;font:normal clamp(28px,3.1vw,58px)/1 Arial;color:#ffdb6b;text-shadow:0 0 9px #ffb331;z-index:5}
+  .pine i{position:absolute;left:50%;transform:translateX(-50%);width:100%;height:42%;bottom:9%;clip-path:polygon(50% 0,100% 89%,78% 86%,83% 94%,50% 100%,18% 94%,22% 86%,0 89%);
+    background:radial-gradient(circle at 28% 73%,#fff7be 1%,#ffbd38 3%,transparent 4%),radial-gradient(circle at 48% 82%,#ff9993 1%,#b91431 5%,transparent 6%),radial-gradient(circle at 68% 66%,#fff3a6 2%,#efae30 4%,transparent 5%),radial-gradient(ellipse at 30% 0,transparent 64%,#ffe4a0 65% 66%,transparent 67%),linear-gradient(110deg,#77b679,#186040 48%,#073827 85%)}
+  .pine i:nth-of-type(1){bottom:58%;width:48%;height:36%;z-index:4}
+  .pine i:nth-of-type(2){bottom:43%;width:65%;z-index:3}
+  .pine i:nth-of-type(3){bottom:27%;width:82%;z-index:2}
+  .pine i:nth-of-type(4){z-index:1}
+  .pine span{position:absolute;bottom:0;left:39%;width:22%;height:16%;background:linear-gradient(90deg,#73391f,#b57846,#66371c);border-radius:0 0 5px 5px}
+  [data-festival=songkran] .water{display:block;position:absolute;left:43%;bottom:4%;font-size:clamp(48px,7vw,120px);filter:drop-shadow(0 5px 12px #00436866)}
+  .flakes{position:absolute;inset:0;container-type:size}
+  .flakes i{position:absolute;top:-12px;aspect-ratio:1;border-radius:50%;background:white;opacity:.78;box-shadow:0 0 4px #fff;animation:drift linear infinite}
+  [data-festival=songkran] .flakes i{background:#93efff;outline:1px solid white;scale:1.6;animation-direction:reverse;opacity:.6}
+  @keyframes drift{to{transform:translate(28px,calc(100cqh + 28px))}}
+  .paused i{animation-play-state:paused}
+  @media(max-width:930px){html[data-festival] .topbar nav{background:var(--deep)}}
+  @media(max-width:760px){
+    [data-festival] .fest{height:60vw}
+    [data-festival] .pine{left:2%;bottom:18%;width:19vw}
+    .pine b{font-size:5.6vw}
+    [data-festival] .water{left:3%;bottom:20%}
+    .motion{top:10px}
+    .greeting{margin:.65rem auto}
+  }
+}
+@media(prefers-reduced-motion:reduce),print{.motion,.flakes{display:none!important}}
+@media screen {
+ html[data-festival] .topbar .wordmark small{color:var(--shine)}
+ html[data-festival] .topbar .brand,html[data-festival] .truck h2,html[data-festival] .truck p{color:#fffaf0}
+ html[data-festival] .truck h2 em,html[data-festival] .truck .eyebrow{color:var(--shine)}
+ html[data-festival] #toggle-nav{color:white}
+}

@@ -159,6 +159,8 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="./assets/festivals.css">
+  <script src="./assets/festivals.js" defer></script>
   <script src="./assets/site.js?v=themes-3" defer></script>
 </head>
 <body>
@@ -239,8 +241,15 @@
         <img src="./assets/images/comptoir.webp" fetchpriority="low" decoding="async" alt="Photo du comptoir et de la vitrine du camion Pha Khao." width="1400" height="1050">
       </picture>
     </div>
+    <div class="fest" aria-hidden="true">
+      <div class="pine"><b>★</b><i></i><i></i><i></i><i></i><span></span></div>
+      <div class="water">💦</div>
+      <div class="flakes"></div>
+    </div>
+    <button type="button" hidden class="motion" aria-label="Suspendre les animations">Ⅱ</button>
     <div class="wrap hero-inner">
       <div class="hero-copy">
+        <div class="greeting" hidden></div>
         <h1 id="headline"><span class="sr-only">Pha Khao — Food truck asiatique</span><span class="paint-logo" aria-hidden="true"><img src="./assets/images/carte-pha-khao.jpg" width="1119" height="1600" fetchpriority="high" alt=""></span></h1>
         <p>Des nems croustillants au riz gluant à la mangue, goûtez à notre cuisine laotienne maison, à emporter.</p>
         <div class="hero-buttons">
@@ -508,7 +517,7 @@
     <p>Les plats et les visuels de la carte proviennent de l’affiche de Pha Khao. Demandez à l’équipe de confirmer les tarifs, la disponibilité, les ingrédients et les allergènes. Les vues du camion de jour et de nuit et le plateau de spécialités en haut de page sont des illustrations créées par IA. Les deux photos de la galerie, le logo et la bannière sont ceux de Pha Khao.</p>
     <div id="legal-info" hidden></div>
     <h3>Vos données</h3>
-    <p>Votre sélection reste dans cet onglet. Votre choix de thème est mémorisé dans ce navigateur si le stockage local est disponible. Aucun SMS n’est envoyé par ce site. Le message s’ouvre dans votre application et vous choisissez de l’envoyer. Ce site n’installe pas de cookies publicitaires.</p>
+    <p>Votre sélection reste dans cet onglet, même après actualisation si le stockage de session est disponible. Votre choix de thème est mémorisé dans ce navigateur si le stockage local est disponible. Aucun SMS n’est envoyé par ce site. Le message s’ouvre dans votre application et vous choisissez de l’envoyer. Ce site n’installe pas de cookies publicitaires.</p>
     <h3>Création et hébergement</h3>
     <p>Création web par <a href="https://github.com/phoupaserthSouthavong" target="_blank" rel="noopener noreferrer">Zolay</a>. <span id="host-info">Version de présentation.</span></p>
   </div>

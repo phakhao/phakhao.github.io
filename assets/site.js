@@ -161,6 +161,27 @@
     }));
     return {card, name, items, stepper:$('.stepper',card)};
   });
+  // Session-only persistence: restores a draft after refreshing this tab.
+  const draftKey = 'phakhao.selection.v1';
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(draftKey) || '{}');
+    for (const group of groups) {
+      for (const item of group.items) {
+        const key = group.card.dataset.item + ':' + item.label;
+        const value = saved?.[key];
+        if (Number.isInteger(value) && value > 0) item.quantity = Math.min(99,value);
+      }
+    }
+  } catch { /* The website also works when session storage is unavailable. */ }
+  function saveDraft() {
+    const saved = {};
+    for (const group of groups) {
+      for (const item of group.items) {
+        if (item.quantity) saved[group.card.dataset.item + ':' + item.label] = item.quantity;
+      }
+    }
+    try { sessionStorage.setItem(draftKey, JSON.stringify(saved)); } catch {}
+  }
   let editing;
   function plusIcon(which='plus') {
     return '<svg aria-hidden="true" class="icon"><use href="#i-' + which + '"/></svg>';
@@ -262,6 +283,7 @@
       }
     }
     if(editing)fillChoices();
+    saveDraft();
     counts.textContent = total;
     $('.tray').hidden = !total;
     document.body.classList.toggle('has-picks',total > 0);
