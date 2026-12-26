@@ -1,9 +1,5 @@
-Pha Khao — ธีมเทศกาลรายปี
+Pha Khao Food Truck · Website exported from Pha Khao Studio
 
-แตก ZIP แล้ววาง index.html, assets, .nojekyll และ sitemap.xml ที่รากของเว็บ GitHub Pages แล้ว commit และ push การตั้งค่าจะเริ่มใช้เมื่อเผยแพร่แล้ว
-หากเคยติดตั้งรุ่น Christmas Edition ไว้ ไฟล์ holiday.css เดิมจะไม่มีผลแล้ว
-
-แก้ช่วงวันที่ที่ calendar ด้านบนของ assets/festivals.js ใช้เลขเดือนตามด้วยวันสองหลัก เช่น 413 คือ 13 เมษายน และ 1225 คือ 25 ธันวาคม รวมวันแรกและวันสุดท้าย ใช้เวลาฝรั่งเศส Europe/Paris
-เว็บตรวจตอนเปิด กลับมาเปิดแท็บ และทุก 60 วินาที วันที่ทับกันจะใช้แถวแรก
-นอกเทศกาลเว็บกลับไปใช้หน้าตาเดิม เก็บการเลือกโหมดสว่างหรือมืดไว้
-เพิ่มเทศกาลใหม่ได้โดยเพิ่ม id, from, to, label ใน calendar และตกแต่งด้วย selector [data-festival="ชื่อ id"] ใน assets/festivals.css
+Upload the contents of this ZIP to the repository root for GitHub Pages.
+The editor and your private project backup are not part of this website.
+Festivals are activated by local Europe/Paris dates. Outside festivals, standard Light/Dark styling is retained.

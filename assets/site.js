@@ -124,7 +124,7 @@
   function showPhoto(n) {
     photoIndex = (n + photos.length) % photos.length;
     const photo = photos[photoIndex];
-    $('#gallery-image').src = './assets/images/' + photo.file + '.webp';
+    $('#gallery-image').src = photo.file === 'equipe' ? $('.photo > img').getAttribute('src') : $('.scene.original img').getAttribute('src');
     $('#gallery-image').alt = photo.alt;
     $('#gallery-title').textContent = photo.title + ' · ' + (photoIndex + 1) + '/' + photos.length;
   }
@@ -152,7 +152,7 @@
   const inBasket = $('.picked', basket);
   const copyStatus = $('#copy-result');
   const counts = $('.count');
-  const groups = dishes.map(card => {
+  const groups = dishes.filter(card => card.dataset.available !== 'false').map(card => {
     const name = $('h3',card).textContent.trim();
     const labels = (card.dataset.options || '').split('|');
     const items = labels.map(label => ({

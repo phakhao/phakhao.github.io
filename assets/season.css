@@ -1,0 +1,58 @@
+/* Seasonal decoration is scoped. Outside an active festival it has no effect. */
+.pk-overlay{display:none}
+@media screen{
+  html[data-pk-season] .pk-overlay{display:block;position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;container-type:size}
+  html[data-pk-season] :is(.topbar,footer,.truck){background:var(--pk-header);color:var(--pk-header-ink)}
+  html[data-pk-season] :is(.topbar nav a,.topbar .brand,.topbar .wordmark small,.truck h2,.truck h2 em,.truck p,.truck .eyebrow,footer .brand,footer .dev a,footer .wordmark small,.topbar #toggle-nav){color:var(--pk-header-ink)}
+  html[data-pk-season] .topbar nav a:after{background:var(--pk-header-ink)}
+  html[data-pk-season] :is(.topbar .btn.primary,.hero-buttons .btn.primary,.truck .btn.primary,.contact .btn.primary){background:var(--pk-button);color:var(--pk-button-ink);border-color:var(--pk-button);box-shadow:0 3px 14px #0002}
+  html[data-pk-season] .weave{background-color:var(--pk-button)}
+  .greeting{position:relative;z-index:2;font:italic 700 clamp(1.04rem,1.7vw,1.8rem)/1.2 var(--serif);color:var(--pk-greeting);margin-bottom:.65rem;text-shadow:0 1px 5px #0008}
+  [data-theme=light] .greeting{text-shadow:0 1px 5px #fff9}
+  .motion{position:absolute;right:3%;top:4%;width:42px;height:42px;display:grid;place-items:center;background:#142a24d9;border:1px solid #fff9;border-radius:50%;color:white;font-weight:bold;z-index:5}
+  .motion[hidden],.greeting[hidden]{display:none!important}
+  .pk-effects,.pk-objects{position:absolute;inset:0;pointer-events:none}
+  .pk-effects i{position:absolute;left:var(--left);top:-28px;width:var(--size);height:var(--size);font:700 var(--size)/1 Arial,sans-serif;border-radius:50%;background:white;opacity:.8;box-shadow:0 0 4px #fff;animation:pk-fall var(--dur) var(--delay) linear infinite}
+  [data-pk-effect=water] .pk-effects i{background:#79d9ff;border-radius:55% 45% 50% 50%;outline:1px solid #e8faff;scale:1.35;opacity:.62}
+  [data-pk-effect=confetti] .pk-effects i{border-radius:1px;background:var(--c);height:calc(var(--size)*2);box-shadow:none}
+  [data-pk-effect=hearts] .pk-effects i,[data-pk-effect=sparkles] .pk-effects i{background:none;color:var(--c);box-shadow:none;text-shadow:0 0 9px #ffffff99}
+  .pk-paused i{animation-play-state:paused}
+  @keyframes pk-fall{to{transform:translate(var(--drift),calc(100cqh + 56px)) rotate(50deg)}}
+  .pk-object{position:absolute;display:grid;place-items:center;line-height:1;aspect-ratio:1;filter:drop-shadow(0 5px 7px #0005);user-select:none}
+  .pk-object img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+  .pk-object.pk-tree{aspect-ratio:1/1.35}
+  .pk-tree{position:relative;width:100%;height:100%}
+  .pk-tree b{position:absolute;top:-4%;left:0;right:0;text-align:center;font-size:.33em;color:#ffdb6b;text-shadow:0 0 10px #ffb331;z-index:5}
+  .pk-tree i{position:absolute;left:50%;transform:translateX(-50%);width:100%;height:43%;bottom:9%;clip-path:polygon(50% 0,100% 90%,78% 86%,83% 94%,50% 100%,18% 94%,22% 86%,0 89%);background:radial-gradient(circle at 28% 73%,#fff7be 1%,#ffbd38 3%,transparent 4%),radial-gradient(circle at 48% 80%,#ff9993 1%,#b91431 5%,transparent 6%),radial-gradient(circle at 68% 66%,#fff3a6 2%,#efae30 4%,transparent 5%),radial-gradient(ellipse at 30% 0,transparent 64%,#ffe4a0 65% 66%,transparent 67%),linear-gradient(110deg,#78b77b,#186040 48%,#073827 85%)}
+  .pk-tree i:nth-of-type(1){bottom:58%;width:48%;height:36%;z-index:4}
+  .pk-tree i:nth-of-type(2){bottom:43%;width:65%;z-index:3}
+  .pk-tree i:nth-of-type(3){bottom:27%;width:82%;z-index:2}
+  .pk-tree i:nth-of-type(4){z-index:1}
+  .pk-tree span{position:absolute;bottom:0;left:39%;width:22%;height:16%;background:linear-gradient(90deg,#73391f,#b57846,#66371c);border-radius:0 0 5px 5px}
+  .pk-text{aspect-ratio:auto;color:var(--pk-greeting);font-weight:bold;line-height:1.1;text-shadow:0 1px 5px #000a;white-space:pre-wrap;text-align:center;overflow-wrap:anywhere}
+  .pk-object.pk-editable{pointer-events:auto;cursor:move;touch-action:none;outline:2px dashed #fff9;outline-offset:2px}
+  .pk-object.pk-selected{outline:3px solid #69edba}
+  .pk-resize{position:absolute;right:-8px;bottom:-8px;background:#69edba;border:2px solid #174530;border-radius:3px;width:19px;height:19px;cursor:nwse-resize;touch-action:none}
+  @media(max-width:930px){html[data-pk-season] .topbar nav{background:var(--pk-header)}}
+  @media(max-width:760px){html[data-pk-season] .pk-overlay{height:60.2vw}.motion{top:10px}.greeting{margin:.65rem auto}}
+}
+@media(prefers-reduced-motion:reduce),print{.motion,.pk-effects{display:none!important}}
+/* General content options only appear when configured. */
+.pk-price{display:inline-block;margin:.65rem 0 .2rem;font-weight:bold;color:var(--wine)}
+.pk-tag{display:inline-block;margin:.5rem .2rem 0;background:#a82e36;color:#fff;font-size:.78rem;font-weight:bold;padding:.23rem .65rem;border-radius:999px}
+.pk-unavailable{color:var(--muted);margin-top:.7rem;font-weight:bold}
+.pk-no-photo{border:1px dashed var(--rule);border-radius:14px;background:var(--cream);opacity:.35;min-height:90px}
+.pk-promo{margin:0;background:#9b2931;color:white;text-align:center;padding:.8rem 5%;font-weight:bold;white-space:pre-line}
+.pk-details{white-space:pre-line;line-height:1.55;margin-top:1.15rem}
+.pk-custom-logo{object-fit:contain!important}
+
+@media screen {
+[data-pk-effect=fireworks] .pk-effects i{top:calc(var(--size)*3);background:none;color:var(--c);box-shadow:none;text-shadow:0 0 12px currentColor;animation:pk-burst var(--dur) var(--delay) ease-out infinite;}
+@keyframes pk-burst{0%,100%{opacity:0;transform:translateY(0) scale(.1)} 15%{opacity:1;transform:translateY(12cqh) scale(2.8)} 45%{opacity:0;transform:translateY(24cqh) scale(4)}}
+:is([data-pk-effect=gold],[data-pk-effect=bubbles],[data-pk-effect=petals],[data-pk-effect=leaves],[data-pk-effect=stars]) .pk-effects i{background:none;box-shadow:none;color:var(--c);text-shadow:0 0 8px currentColor}
+[data-pk-effect=gold] .pk-effects i{color:#f5ce72}
+[data-pk-effect=bubbles] .pk-effects i{color:#8be4ff;animation-direction:reverse}
+[data-pk-effect=petals] .pk-effects i{color:#ff9cbe}
+[data-pk-effect=ribbons] .pk-effects i{background:var(--c);height:calc(var(--size)*5);border-radius:2px;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.pk-effects i{animation:none!important;display:none}}
+}
