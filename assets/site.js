@@ -115,18 +115,15 @@
     updateActive();
   }));
 
-  const photos = [
-    {file:'equipe', title:'L’équipe de Pha Khao', alt:$('.photo > img').alt},
-    {file:'comptoir', title:'Le comptoir du camion', alt:$('.scene.original img').alt}
-  ];
+  const photos = all('#album img');
   let photoIndex = 0;
   const viewer = $('#gallery');
   function showPhoto(n) {
     photoIndex = (n + photos.length) % photos.length;
     const photo = photos[photoIndex];
-    $('#gallery-image').src = photo.file === 'equipe' ? $('.photo > img').getAttribute('src') : $('.scene.original img').getAttribute('src');
+    $('#gallery-image').src = photo.src;
     $('#gallery-image').alt = photo.alt;
-    $('#gallery-title').textContent = photo.title + ' · ' + (photoIndex + 1) + '/' + photos.length;
+    $('#gallery-title').textContent = photo.alt + ' · ' + (photoIndex + 1) + '/' + photos.length;
   }
   $('#show-photos').addEventListener('click', () => { showPhoto(0); viewer.showModal(); });
   all('[data-photo]').forEach(btn => btn.addEventListener('click', () => showPhoto(photoIndex + Number(btn.dataset.photo))));

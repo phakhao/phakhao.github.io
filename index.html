@@ -70,7 +70,7 @@
   
   
   <script src="./assets/site.js?v=studio1" defer=""></script>
-<link rel="stylesheet" href="./assets/season.css?v=studio1"><script src="./assets/season-data.js?v=studio1" defer=""></script><script src="./assets/season-engine.js?v=studio1" defer=""></script></head>
+<link rel="stylesheet" href="./assets/season.css?v=studio1"><script src="./assets/season-data.js?v=studio1" defer=""></script><script src="./assets/season-engine.js?v=studio1" defer=""></script><style id="pk-custom-styles">.slide-controls .dots{max-width:42vw;overflow-x:auto;justify-content:flex-start}.dots button{flex:none}.pk-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:20px auto;max-width:1180px}.pk-strip img{width:100%;border-radius:14px}#pk-frame-0{background:var(--photo,none) center center/cover no-repeat;background-color:#191d1c}html[data-theme="light"] #pk-frame-0{--photo:url("./assets/custom/france-0.webp")}html[data-theme="dark"] #pk-frame-0{--photo:url("./assets/custom/france-1.webp")}#pk-frame-1{background:var(--photo,none) center center/cover no-repeat;background-color:#191d1c}html[data-theme="light"] #pk-frame-1{--photo:url("./assets/custom/france-2.webp")}html[data-theme="dark"] #pk-frame-1{--photo:url("./assets/custom/france-3.webp")}#pk-frame-2{background:var(--photo,none) center center/cover no-repeat;background-color:#191d1c}html[data-theme="light"] #pk-frame-2{--photo:url("./assets/custom/france-4.webp")}html[data-theme="dark"] #pk-frame-2{--photo:url("./assets/custom/france-5.webp")}</style></head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
@@ -139,16 +139,7 @@
 
 <main id="contenu">
   <section class="hero" id="accueil" aria-labelledby="headline" aria-roledescription="carrousel">
-    <div class="scenes">
-      <div class="scene current truck-view" role="img" aria-label="Le food truck Pha Khao sur une place de village en France. Illustration."></div>
-      <picture class="scene" aria-hidden="true">
-        <source media="(max-width: 760px)" srcset="./assets/images/plateau-mobile.webp">
-        <img src="./assets/images/plateau.webp" fetchpriority="low" decoding="async" alt="Assortiment de nems, de brochettes et de nouilles sur un plateau laotien. Illustration." width="1922" height="818">
-      </picture>
-      <picture class="scene original" aria-hidden="true">
-        <img src="./assets/images/comptoir.webp" fetchpriority="low" decoding="async" alt="Photo du comptoir et de la vitrine du camion Pha Khao." width="1400" height="1050">
-      </picture>
-    </div>
+    <div class="scenes"><div class="scene current truck-view" id="pk-frame-0" role="img" aria-label="Paris · Tour Eiffel" aria-hidden="false"></div><div class="scene " id="pk-frame-1" role="img" aria-label="Paris · Place" aria-hidden="true"></div><div class="scene " id="pk-frame-2" role="img" aria-label="Provence" aria-hidden="true"></div></div>
     
     <div class="pk-overlay" aria-hidden="true"><div class="pk-effects"></div><div class="pk-objects"></div></div><button type="button" hidden="" class="motion" aria-label="Suspendre les animations">Ⅱ</button>
     <div class="wrap hero-inner">
@@ -164,11 +155,7 @@
     </div>
     <div class="slide-controls js" role="group" aria-label="Photos du food truck">
       <button type="button" class="move" data-shift="-1" aria-label="Photo précédente"><svg class="icon" aria-hidden="true"><use href="#i-left"></use></svg></button>
-      <div class="dots">
-        <button type="button" aria-label="Le camion" aria-pressed="true" data-scene="0"></button>
-        <button type="button" aria-label="Le plateau de spécialités" aria-pressed="false" data-scene="1"></button>
-        <button type="button" aria-label="Le comptoir" aria-pressed="false" data-scene="2"></button>
-      </div>
+      <div class="dots"><button type="button" data-scene="0" aria-label="Paris · Tour Eiffel" aria-pressed="true"></button><button type="button" data-scene="1" aria-label="Paris · Place" aria-pressed="false"></button><button type="button" data-scene="2" aria-label="Provence" aria-pressed="false"></button></div>
       <button type="button" class="move" data-shift="1" aria-label="Photo suivante"><svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></button>
     </div>
     <span class="sr-only" id="slide-name" aria-live="polite"></span>
@@ -405,7 +392,7 @@
     <h2 id="information-title">Informations du site</h2>
     <p><strong>Pha Khao Food Truck</strong> · France<br><a href="tel:+33750045245">07 50 04 52 45</a></p>
     <h3>Carte et visuels</h3>
-    <p>Les plats et les visuels de la carte proviennent de l’affiche de Pha Khao. Demandez à l’équipe de confirmer les tarifs, la disponibilité, les ingrédients et les allergènes. Les vues du camion de jour et de nuit et le plateau de spécialités en haut de page sont des illustrations créées par IA. Les deux photos de la galerie, le logo et la bannière sont ceux de Pha Khao.</p>
+    <p>Demandez à l’équipe de confirmer les tarifs, la disponibilité, les ingrédients et les allergènes. Certains visuels sont des illustrations ou des photos mises à jour par Pha Khao.</p>
     <div id="legal-info" hidden=""></div>
     <h3>Vos données</h3>
     <p>Votre sélection reste dans cet onglet, même après actualisation si le stockage de session est disponible. Votre choix de thème est mémorisé dans ce navigateur si le stockage local est disponible. Aucun SMS n’est envoyé par ce site. Le message s’ouvre dans votre application et vous choisissez de l’envoyer. Ce site n’installe pas de cookies publicitaires.</p>
@@ -415,4 +402,4 @@
 </dialog>
 
 
-</body></html>
+<div id="album" hidden=""><img width="1480" height="1114" src="./assets/images/equipe.webp" loading="lazy" alt="L’équipe de Pha Khao derrière la vitrine de son camion sur un marché."><img src="./assets/custom/france-0.webp" alt="Paris · Tour Eiffel · Jour" loading="lazy"><img src="./assets/custom/france-1.webp" alt="Paris · Tour Eiffel · Nuit" loading="lazy"><img src="./assets/custom/france-2.webp" alt="Paris · Place · Jour" loading="lazy"><img src="./assets/custom/france-3.webp" alt="Paris · Place · Nuit" loading="lazy"><img src="./assets/custom/france-4.webp" alt="Provence · Jour" loading="lazy"><img src="./assets/custom/france-5.webp" alt="Provence · Nuit" loading="lazy"></div></body></html>

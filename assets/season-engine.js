@@ -77,7 +77,7 @@ const PK = (() => {
       total += a?.data?.length||0;
     }
     if(total>60e6)errors.push('รูปภาพรวมเกินขนาดที่รองรับ');
-    const refs=[...p.themes.flatMap(t=>[t?.backgroundDark,t?.backgroundLight,...(Array.isArray(t?.decorations)?t.decorations.map(d=>d?.asset):[])]),...p.dishes.map(d=>d?.photo),...['logo','heroDark','heroLight','slide2','slide3','team','banner','poster'].map(k=>p.settings[k])];
+    const refs=[...['slides','gallery','storyPhotos','contactPhotos','menuPhotos'].flatMap(k=>p[k].flatMap(r=>[r.light,r.dark])),...p.themes.flatMap(t=>[t?.backgroundDark,t?.backgroundLight,...(Array.isArray(t?.decorations)?t.decorations.map(d=>d?.asset):[])]),...p.dishes.map(d=>d?.photo),...['logo','heroDark','heroLight','slide2','slide3','team','banner','poster'].map(k=>p.settings[k])];
     if(refs.some(x=>x&&(!assetPath(x)||!p.assets[x]))) errors.push('โปรเจกต์อ้างถึงรูปภาพที่ไม่มีในไฟล์สำรอง');
     return [...new Set(errors)];
   };
